@@ -1,0 +1,31 @@
+{
+  "name": "tree-planting-app",
+  "version": "1.0.0",
+  "description": "Aplicativo para mapear e registrar árvores plantadas",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 3000 -c-1",
+    "dev": "http-server -p 3000 -c-1 -o",
+    "serve": "python3 -m http.server 3000"
+  },
+  "keywords": [
+    "trees",
+    "mapping",
+    "environment",
+    "google-maps",
+    "google-auth"
+  ],
+  "author": "Seu Nome",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seu-usuario/tree-planting-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/seu-usuario/tree-planting-app/issues"
+  },
+  "homepage": "https://github.com/seu-usuario/tree-planting-app#readme"
+}

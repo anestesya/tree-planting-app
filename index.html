@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantio de Árvores - Mapeamento Verde</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&callback=initMap&libraries=places"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Tela de Login -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="logo">
+                    <h1>🌳 Mapeamento Verde</h1>
+                    <p>Registre suas árvores plantadas e contribua para um mundo mais verde</p>
+                </div>
+                
+                <div class="login-form">
+                    <div id="g_id_onload"
+                         data-client_id="764086051850-6qr4p6gpi6hn506pt8ejuq83di341hur.apps.googleusercontent.com"
+                         data-callback="handleCredentialResponse"
+                         data-auto_prompt="false">
+                    </div>
+                    <div class="g_id_signin"
+                         data-type="standard"
+                         data-size="large"
+                         data-theme="outline"
+                         data-text="sign_in_with"
+                         data-shape="rectangular"
+                         data-logo_alignment="left">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela Principal -->
+        <div id="main-screen" class="screen">
+            <header class="header">
+                <div class="header-content">
+                    <h1>🌳 Mapeamento Verde</h1>
+                    <div class="user-info">
+                        <img id="user-avatar" src="" alt="Avatar" class="avatar">
+                        <span id="user-name"></span>
+                        <button id="logout-btn" class="btn-secondary">Sair</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="controls">
+                    <button id="add-tree-btn" class="btn-primary">
+                        <span>🌱</span> Adicionar Árvore
+                    </button>
+                    <button id="my-trees-btn" class="btn-secondary">
+                        <span>📋</span> Minhas Árvores
+                    </button>
+                </div>
+
+                <div id="map" class="map-container"></div>
+            </main>
+        </div>
+
+        <!-- Modal para Adicionar Árvore -->
+        <div id="tree-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🌱 Registrar Nova Árvore</h2>
+                    <button class="close-btn" id="close-modal">&times;</button>
+                </div>
+                
+                <form id="tree-form" class="tree-form">
+                    <div class="form-group">
+                        <label for="tree-location">📍 Localização:</label>
+                        <input type="text" id="tree-location" readonly>
+                        <small>Clique no mapa para selecionar a localização</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tree-date">📅 Data do Plantio:</label>
+                        <input type="date" id="tree-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tree-species">🌿 Espécie da Árvore:</label>
+                        <input type="text" id="tree-species" placeholder="Ex: Ipê Amarelo, Pau Brasil..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tree-notes">📝 Observações:</label>
+                        <textarea id="tree-notes" placeholder="Descreva detalhes sobre o plantio, condições do solo, etc."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tree-photos">📸 Fotos:</label>
+                        <input type="file" id="tree-photos" multiple accept="image/*">
+                        <div id="photo-preview" class="photo-preview"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancel-btn" class="btn-secondary">Cancelar</button>
+                        <button type="submit" class="btn-primary">Salvar Árvore</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal para Visualizar Árvore -->
+        <div id="view-tree-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🌳 Detalhes da Árvore</h2>
+                    <button class="close-btn" id="close-view-modal">&times;</button>
+                </div>
+                
+                <div id="tree-details" class="tree-details">
+                    <!-- Conteúdo será preenchido dinamicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Árvores -->
+        <div id="trees-list-modal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h2>📋 Minhas Árvores</h2>
+                    <button class="close-btn" id="close-list-modal">&times;</button>
+                </div>
+                
+                <div id="trees-list" class="trees-list">
+                    <!-- Lista será preenchida dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
